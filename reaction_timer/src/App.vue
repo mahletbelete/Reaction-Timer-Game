@@ -1,35 +1,36 @@
+<template>
+  <div>
+    <h1>Reaction Timer Game</h1>
+    <button @click="start" :disabled="isPlaying">Play</button>
+    <Block v-if="isPlaying" :delay ="delay"/>
+  </div>
+</template>
 <script>
-export default{
-     data(){
-    return{
-  startgame:true,
-    }
-    },  
+import Block from './components/Block.vue'
+
+export default {
+  name:'app',
+  components:{Block},
+  data(){
+return{
+  isPlaying:false,
+  delay:null
+}
+  },
   methods:{
     start(){
-     if( this.startgame){
-      console.log('')
-     }
-    }
-  
+      this.delay=2000 + Math.random()*5000
+      this.isPlaying=true      
   }
-}
+}}
 </script>
-
-<template>   
-<div>
-  <h1>Reaction Timer Game</h1>
-  <button @click="start">Play</button><br><br>
-  <div class="box" ></div>
-</div>
-</template>
-
-<style scoped>
-.box{
-  width:300px;
-  height:150px;
-  background-color:rgb(104, 115, 236);
-  border-radius:10px;
-
+<style>
+#app{
+  font-family:Avenir,Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-align:center;
+  color:#444;
+  margin-top:60px;
 }
 </style>
