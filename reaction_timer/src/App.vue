@@ -7,7 +7,6 @@
 </template>
 <script>
 import Block from './components/Block.vue'
-
 export default {
   name:'app',
   components:{Block},
